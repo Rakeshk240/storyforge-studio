@@ -141,7 +141,7 @@ const DEFAULT_CHANNELS = [
 // Utility: Gemini API Call with Exponential Backoff
 // ---------------------------------------------------------------------------
 async function callGeminiJSON(prompt, systemInstruction, responseSchema, overrideKey = '') {
-  let apiKey = (overrideKey || '').trim(); // Prefer live React state key
+  let apiKey = (overrideKey || '').trim();
   if (!apiKey) {
     try {
       const savedKey = typeof window !== 'undefined' ? window.localStorage.getItem('storyforge_gemini_api_key') : '';
@@ -179,8 +179,7 @@ async function callGeminiJSON(prompt, systemInstruction, responseSchema, overrid
           // ignore parse error
         }
         lastError = new Error("API HTTP " + response.status + (errDetail ? ": " + errDetail : ""));
-    
-        continue; // Try next compatible model
+        continue;
       }
       const result = await response.json();
       const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -196,18 +195,18 @@ async function callGeminiJSON(prompt, systemInstruction, responseSchema, overrid
 // Structured Fallback Generator when API is unreachable
 function buildFallbackPackage({ premise, niche, tone, language, duration }) {
   return {
-    title: `${niche} Story: ${premise.slice(0, 42)}${premise.length > 42 ? '...' : ''}`,
-    hook: `At 2:00 AM, one choice turned "${premise.slice(0, 60)}" into a nightmare nobody expected.`,
-    story: `In a quiet corner where fog swallowed the streetlights, the premise unfolded: ${premise}\n\nThe atmosphere grew heavy and ${tone.toLowerCase()}. Every clue pointed toward an impossible truth—something left behind years ago had just woken up.\n\nAs the clock ticked past midnight, the protagonist realized the warning signs were never meant for strangers. They were meant for him.\n\n[Fallback Demo Package: Connect/retry Gemini API for full bespoke generation.]`,
+    title: niche + " Story: " + premise.slice(0, 42) + (premise.length > 42 ? '...' : ''),
+    hook: 'At 2:00 AM, one choice turned "' + premise.slice(0, 60) + '" into a nightmare nobody expected.',
+    story: "In a quiet corner where fog swallowed the streetlights, the premise unfolded: " + premise + "\n\nThe atmosphere grew heavy and " + tone.toLowerCase() + ". Every clue pointed toward an impossible truth—something left behind years ago had just woken up.\n\nAs the clock ticked past midnight, the protagonist realized the warning signs were never meant for strangers. They were meant for him.\n\n[Fallback Demo Package: Connect/retry Gemini API for full bespoke generation.]",
     duration,
     scenes: [
       {
         sceneNumber: 1,
         title: 'The Establishing Shot',
-        narration: `It started with a silence that felt too heavy. ${premise.slice(0, 75)}`,
+        narration: "It started with a silence that felt too heavy. " + premise.slice(0, 75),
         cameraAngle: 'Wide slow drone push-in, 24mm lens',
         lighting: 'Cold moonlight blue with flickering amber streetlight',
-        imagePrompt: `Cinematic 3D render, ultra-detailed ${niche.toLowerCase()} scene, moody fog, rain-slicked road, dramatic rim lighting, 8k, Unreal Engine 5 style, 16:9 aspect ratio`,
+        imagePrompt: "Cinematic 3D render, ultra-detailed " + niche.toLowerCase() + " scene, moody fog, rain-slicked road, dramatic rim lighting, 8k, Unreal Engine 5 style, 16:9 aspect ratio",
         videoPrompt: 'Slow dolly forward through thick mist, subtle rain particles drifting across lens, eerie shadows moving in background, 24fps film grain'
       },
       {
@@ -216,7 +215,7 @@ function buildFallbackPackage({ premise, niche, tone, language, duration }) {
         narration: 'When he looked closer, nothing matched what the screen had shown him.',
         cameraAngle: 'Over-the-shoulder medium close-up, shallow depth of field',
         lighting: 'Low-key dashboard green glow reflecting off skin',
-        imagePrompt: `Close-up cinematic 3D still, protagonist looking startled in mirror, dark ${niche.toLowerCase()} atmosphere, moody reflections, dramatic chiaroscuro, 16:9`,
+        imagePrompt: "Close-up cinematic 3D still, protagonist looking startled in mirror, dark " + niche.toLowerCase() + " atmosphere, moody reflections, dramatic chiaroscuro, 16:9",
         videoPrompt: 'Subtle handheld shake, rack focus from foreground face to empty reflection behind, faint flickering light'
       },
       {
@@ -225,27 +224,27 @@ function buildFallbackPackage({ premise, niche, tone, language, duration }) {
         narration: 'And that was the moment he understood he had never been the one in control.',
         cameraAngle: 'Low-angle Dutch tilt pull-back',
         lighting: 'Stark overhead beam cutting through darkness',
-        imagePrompt: `Dramatic twist reveal shot, eerie cinematic ${niche.toLowerCase()} ending frame, stark contrast, volumetric fog, hyper-realistic 3D CGI, 16:9`,
+        imagePrompt: "Dramatic twist reveal shot, eerie cinematic " + niche.toLowerCase() + " ending frame, stark contrast, volumetric fog, hyper-realistic 3D CGI, 16:9",
         videoPrompt: 'Fast push-out revealing empty surroundings, light cuts to silhouette, slow fade to black'
       }
     ],
     voiceover: {
       language,
-      pacingNotes: `Read at a measured, ${tone.toLowerCase()} pace. Leave a 1.5-second pause before Scene 3 reveal.`,
-      script: `[00:00 - HOOK] ${premise.slice(0, 80)}...\n\n[00:10 - BUILD] Every streetlamp died one by one. The air turned cold.\n\n[00:45 - TWIST] When the truth finally appeared in the glass, it was already too late.`
+      pacingNotes: "Read at a measured, " + tone.toLowerCase() + " pace. Leave a 1.5-second pause before Scene 3 reveal.",
+      script: "[00:00 - HOOK] " + premise.slice(0, 80) + "...\n\n[00:10 - BUILD] Every streetlamp died one by one. The air turned cold.\n\n[00:45 - TWIST] When the truth finally appeared in the glass, it was already too late."
     },
     seo: {
       titles: [
-        `Don't Watch This at 2 AM: ${premise.slice(0, 35)}`,
-        `The Unexplained ${niche} Story Nobody Talks About`,
-        `${premise.slice(0, 40)} | 3D Cinematic ${niche}`
+        "Don't Watch This at 2 AM: " + premise.slice(0, 35),
+        "The Unexplained " + niche + " Story Nobody Talks About",
+        premise.slice(0, 40) + " | 3D Cinematic " + niche
       ],
-      description: `A cinematic ${niche.toLowerCase()} story crafted inside StoryForge Studio.\n\nPremise: ${premise}\n\nSubscribe for more weekly stories in ${language}.`,
+      description: "A cinematic " + niche.toLowerCase() + " story crafted inside StoryForge Studio.\n\nPremise: " + premise + "\n\nSubscribe for more weekly stories in " + language + ".",
       tags: [niche.toLowerCase(), '3d story', 'cinematic horror', 'youtube storytelling', 'short film', 'storyforge studio'],
-      hashtags: [`#${niche.replace(/\s+/g, '')}`, '#Storytelling', '#Cinematic3D', '#YouTubeCreator'],
+      hashtags: ["#" + niche.replace(/\s+/g, ''), '#Storytelling', '#Cinematic3D', '#YouTubeCreator'],
       keywords: [
-        { keyword: `${niche.toLowerCase()} story 3d`, competition: 'Medium', intent: 'Discovery' },
-        { keyword: `cinematic ${niche.toLowerCase()} script`, competition: 'Low', intent: 'Creator' },
+        { keyword: niche.toLowerCase() + " story 3d", competition: 'Medium', intent: 'Discovery' },
+        { keyword: "cinematic " + niche.toLowerCase() + " script", competition: 'Low', intent: 'Creator' },
         { keyword: 'late night mystery story', competition: 'High', intent: 'Trending' }
       ]
     },
@@ -253,7 +252,7 @@ function buildFallbackPackage({ premise, niche, tone, language, duration }) {
       concept: 'High-contrast split focus: terrified face on left, eerie empty reflection on right.',
       textOverlay: 'NOBODY WAS THERE',
       composition: 'Rule of thirds, bold white/crimson sans-serif text top-right, dark vignette edges.',
-      imagePrompt: `YouTube thumbnail style, ultra-sharp 3D cinematic ${niche.toLowerCase()} close-up, glowing red accent lighting, dramatic contrast, horrified expression, clean space on right for bold text, 16:9`
+      imagePrompt: "YouTube thumbnail style, ultra-sharp 3D cinematic " + niche.toLowerCase() + " close-up, glowing red accent lighting, dramatic contrast, horrified expression, clean space on right for bold text, 16:9"
     }
   };
 }
@@ -266,19 +265,19 @@ export default function App() {
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'signup'
+  const [authMode, setAuthMode] = useState('login');
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
   // Navigation & UI State
-  const [activeTab, setActiveTab] = useState('dashboard'); // dashboard | studio | channels | projects | seo | pricing | admin | settings
+  const [activeTab, setActiveTab] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
-  const [billingCycle, setBillingCycle] = useState('monthly'); // monthly | yearly
+  const [billingCycle, setBillingCycle] = useState('monthly');
   const [isAdminViewEnabled, setIsAdminViewEnabled] = useState(false);
   const [customApiKey, setCustomApiKey] = useState(() => {
     try {
@@ -390,7 +389,7 @@ export default function App() {
           await createUserWithEmailAndPassword(auth, authEmail, authPassword);
         }
       } else {
-        setUser({ uid: `local_${Date.now()}`, email: authEmail, isAnonymous: false });
+        setUser({ uid: "local_" + Date.now(), email: authEmail, isAnonymous: false });
         setProfile(prev => ({
           ...prev,
           email: authEmail,
@@ -422,7 +421,7 @@ export default function App() {
     };
     try {
       const res = await callGeminiJSON(
-        `Create a high-CTR YouTube thumbnail prompt for "${thumbTopic}".\nStyle: ${thumbStyle}\nAspect Ratio: ${thumbRatio}`,
+        'Create a high-CTR YouTube thumbnail prompt for "' + thumbTopic + '".\nStyle: ' + thumbStyle + '\nAspect Ratio: ' + thumbRatio,
         'You are a YouTube thumbnail strategist. Return strictly valid JSON with concept, 3 short textOverlays, and a detailed image prompt.',
         schema,
         customApiKey
@@ -431,9 +430,9 @@ export default function App() {
       showToast('Thumbnail prompt generated!');
     } catch {
       setThumbResult({
-        concept: `High-contrast dramatic focal point for "${thumbTopic}" in ${thumbStyle} style.`,
+        concept: 'High-contrast dramatic focal point for "' + thumbTopic + '" in ' + thumbStyle + ' style.',
         textOverlays: ['DON’T LOOK', '2:00 AM', 'TRUE STORY'],
-        prompt: `${thumbStyle} YouTube thumbnail for "${thumbTopic}", dramatic rim lighting, expressive close-up, high contrast, clean space for bold text --ar ${thumbRatio} --v 6.0`
+        prompt: thumbStyle + ' YouTube thumbnail for "' + thumbTopic + '", dramatic rim lighting, expressive close-up, high contrast, clean space for bold text --ar ' + thumbRatio + ' --v 6.0'
       });
       showToast('Generated via offline template (API unavailable).', 'info');
     } finally {
@@ -450,7 +449,7 @@ export default function App() {
     setTestingKey(true);
     try {
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${keyToTest}`,
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + keyToTest,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -459,13 +458,13 @@ export default function App() {
       );
       if (!res.ok) {
         const errData = await res.json().catch(() => ({}));
-        const msg = errData?.error?.message || `HTTP ${res.status}`;
-        showToast(`Key test failed: ${msg}`, 'error');
+        const msg = errData?.error?.message || ("HTTP " + res.status);
+        showToast("Key test failed: " + msg, 'error');
         return;
       }
       showToast('Key working! Live Gemini AI is connected.', 'success');
     } catch (err) {
-      showToast(`Network/Preview error: ${err?.message || 'Blocked'}`, 'error');
+      showToast("Network/Preview error: " + (err?.message || 'Blocked'), 'error');
     } finally {
       setTestingKey(false);
     }
@@ -475,4 +474,5 @@ export default function App() {
   const [studioSubTab, setStudioSubTab] = useState('story');
   const [premise, setPremise] = useState('At 2 AM, a taxi driver picks up a passenger from an abandoned village.');
   const [storyNiche, setStoryNiche] = useState('Horror');
-  const [storyTone, setStoryTone] = u
+  const [storyTone, setStoryTone] = useState('Cinematic & Dark');
+  const [storyLang, setStoryLang] = use
