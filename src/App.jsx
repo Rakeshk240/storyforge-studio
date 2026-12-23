@@ -178,7 +178,8 @@ async function callGeminiJSON(prompt, systemInstruction, responseSchema, overrid
         } catch {
           // ignore parse error
         }
-        lastError = new Error(`API HTTP ${response.status}${errDetail ? `: ${errDetail}` : ''}`);
+        lastError = new Error("API HTTP " + response.status + (errDetail ? ": " + errDetail : ""));
+    
         continue; // Try next compatible model
       }
       const result = await response.json();
