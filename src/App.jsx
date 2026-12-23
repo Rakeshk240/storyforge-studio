@@ -163,7 +163,7 @@ async function callGeminiJSON(prompt, systemInstruction, responseSchema, overrid
 
   let lastError;
   for (const model of models) {
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey;
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',
